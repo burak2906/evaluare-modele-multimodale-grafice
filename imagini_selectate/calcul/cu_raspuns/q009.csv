@@ -1,0 +1,31 @@
+Deaths set,Age group (years),Men,Women
+First 100 deaths,0-10,1,1
+First 100 deaths,11-20,1,2
+First 100 deaths,21-30,6,5
+First 100 deaths,31-40,6,3
+First 100 deaths,41-50,9,5
+First 100 deaths,51-60,15,6
+First 100 deaths,61-70,19,9
+First 100 deaths,71-80,8,1
+First 100 deaths,81-90,2,1
+First 100 deaths,Total,67,33
+101-200 deaths,0-10,1,1
+101-200 deaths,11-20,3,4
+101-200 deaths,21-30,5,2
+101-200 deaths,31-40,4,3
+101-200 deaths,41-50,13,2
+101-200 deaths,51-60,12,7
+101-200 deaths,61-70,12,14
+101-200 deaths,71-80,11,1
+101-200 deaths,81-90,3,1
+101-200 deaths,Total,64,35
+201-301 deaths,0-10,0,1
+201-301 deaths,11-20,3,2
+201-301 deaths,21-30,5,1
+201-301 deaths,31-40,6,1
+201-301 deaths,41-50,6,2
+201-301 deaths,51-60,14,6
+201-301 deaths,61-70,13,8
+201-301 deaths,71-80,13,5
+201-301 deaths,81-90,5,1
+201-301 deaths,Total,65,27

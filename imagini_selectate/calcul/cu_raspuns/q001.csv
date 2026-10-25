@@ -1,0 +1,13 @@
+Energy type,Category,Consumption in 2022 (TWh)
+Oil,Non-renewable,52970
+Coal,Non-renewable,44854
+Gas,Non-renewable,39413
+Hydropower,Renewable,11300
+Traditional biomass,Non-renewable,11111
+Nuclear,Non-renewable,6702
+Wind,Renewable,5488
+Solar,Renewable,3448
+Other renewables,Renewable,2414
+Biofuels,Renewable,1199
+Total energy (1800),Total,5653
+Total energy (2022),Total,178899

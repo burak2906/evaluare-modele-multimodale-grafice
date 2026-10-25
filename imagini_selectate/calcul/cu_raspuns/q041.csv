@@ -1,0 +1,26 @@
+Rank,City,Index score 2021,Category,Change vs. 2020
+1,Frankfurt,2.16,Bubble risk (>1.5),Up
+2,Toronto,2.02,Bubble risk (>1.5),Up
+3,Hong Kong,1.90,Bubble risk (>1.5),Up
+4,Munich,1.84,Bubble risk (>1.5),Down
+5,Zurich,1.83,Bubble risk (>1.5),Up
+6,Vancouver,1.66,Bubble risk (>1.5),Up
+7,Stockholm,1.62,Bubble risk (>1.5),Up
+8,Paris,1.59,Bubble risk (>1.5),Down
+9,Amsterdam,1.58,Bubble risk (>1.5),Down
+10,Tokyo,1.46,Overvalued (0.5 to 1.5),Up
+11,Sydney,1.39,Overvalued (0.5 to 1.5),Up
+12,Miami,1.24,Overvalued (0.5 to 1.5),Down
+13,Los Angeles,1.20,Overvalued (0.5 to 1.5),Down
+14,Geneva,1.18,Overvalued (0.5 to 1.5),Unchanged
+15,London,1.10,Overvalued (0.5 to 1.5),Down
+16,Moscow,1.08,Overvalued (0.5 to 1.5),Up
+17,Tel Aviv,1.07,Overvalued (0.5 to 1.5),Down
+18,San Francisco,0.74,Overvalued (0.5 to 1.5),Down
+19,Boston,0.70,Overvalued (0.5 to 1.5),Up
+20,New York,0.54,Overvalued (0.5 to 1.5),Down
+21,Singapore,0.52,Overvalued (0.5 to 1.5),Unchanged
+22,Madrid,0.46,Fair-valued (-0.5 to 0.5),Unchanged
+23,Milan,0.37,Fair-valued (-0.5 to 0.5),Up
+24,Warsaw,0.35,Fair-valued (-0.5 to 0.5),Down
+25,Dubai,-0.57,Undervalued (-1.5 to -0.5),Unchanged
