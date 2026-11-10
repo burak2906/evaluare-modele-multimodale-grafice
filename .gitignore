@@ -1,4 +1,8 @@
 ChartQAPro/
-dataset_proiect/
+candidati/
+candidati_u/
+imagini_selectate/
 __pycache__/
-*.pyc
+*.bak
+*.zip
+*.lnk
