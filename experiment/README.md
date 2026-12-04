@@ -72,6 +72,8 @@ Tipul `an` vine din `year_flag` (ChartQAPro), care nu e în `dataset_final/metad
 | `raspuns_inventat` | răspunde la o întrebare fără răspuns | |
 | `format` | lipsește `Answer:` sau răspunsul e trunchiat | |
 
+La adnotare, `refuz_gresit` și `raspuns_inventat` au prioritate față de celelalte categorii; cauza (de exemplu o comparație greșită înainte de refuz) se scrie la `comentariu`.
+
 ## Decizii
 
 - **Decodare greedy, cerută explicit:** `generation_config.json` al modelului are `do_sample=True`, `temperature=0.7`.

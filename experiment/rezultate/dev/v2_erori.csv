@@ -1,0 +1,13 @@
+﻿id,conditie,categorie,intrebare,gold,raspuns,scor_oficial,valori_negasite,aritmetica,eroare_propusa,categorie_finala,comentariu,raspuns_brut
+q013,A,comparatie,how much more percentage of people are definitely voting for trump compared to kamala? answer in the form of an integer.,3,13,0.0,,ok,selectie/interpretare,,,"Values used: Trump Definitely 49; Harris Definitely 36
+Calculation: 49 - 36 = 13
+Answer: 13"
+u171,B,comparatie,how many more people felt safer walking alone at night in 2019 compared to 2014?,Unanswerable,4.4,0.0,,ok,raspuns_inventat,,,"Values used: Individuals who felt safe walking alone in their areas during the night (%) in 2014/15=30.7; Individuals who felt safe walking alone in their areas during the night (%) in 2018/19=35.1
+Calculation: 35.1 - 30.7 = 4.4
+Answer: 4.4"
+q226,A,tendinta,which year has a value that's higher than the year before it and higher than the year after it?,1996,Unanswerable,0.0,,neverificabila,refuz_gresit,,,"Values used: 4.0% (1986); 5.2% (1991); 5.3% (1996); 5.2% (2001); 7.5% (2006); 7.7% (2011); 8.2% (2016)
+Calculation: Compare each year's value with the year before and after; 1991: 5.2% is higher than 4.0% (before) but lower than 5.3% (after); 1996: 5.3% is higher than 5.2% (before) but lower than 5.2% (after); 2001: 5.2% is lower than 5.3% (before) and equal to 5.2% (after); 2006: 7.5% is higher than 5.2% (before) and lower than 7.7% (after); 2011: 7.7% is higher than 7.5% (before) and lower than 8.2% (after); 2016: 8.2% is higher than 7.7% (before) and has no year after; since 2016 is the last year, it cannot be higher than the year after it; therefore, no year satisfies being higher than both the year before and the year after.
+Answer: Unanswerable"
+q226,B,tendinta,which year has a value that's higher than the year before it and higher than the year after it?,1996,Unanswerable,0.0,,neverificabila,refuz_gresit,,,"Values used: 1986:4.0; 1991:5.2; 1996:5.3; 2001:5.2; 2006:7.5; 2011:7.7; 2016:8.2
+Calculation: Compare each year with the year before and after; 1996:5.3 is higher than 1991:5.2 (before) and lower than 2001:5.2 (after); 2006:7.5 is higher than 2001:5.2 (before) and lower than 2011:7.7 (after); 2011:7.7 is higher than 2006:7.5 (before) and lower than 2016:8.2 (after); 2016:8.2 is higher than 2011:7.7 (before) and has no year after; since the question asks for a year that is higher than both the year before and the year after, and 2016 has no year after, it does not qualify; none of the years satisfy the condition of being higher than both the year before and the year after.
+Answer: Unanswerable"
