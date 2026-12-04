@@ -75,7 +75,7 @@ Tipul `an` vine din `year_flag` (ChartQAPro), care nu e în `dataset_final/metad
 ## Decizii
 
 - **Decodare greedy, cerută explicit:** `generation_config.json` al modelului are `do_sample=True`, `temperature=0.7`.
-- **Rezoluție de cel mult 4.194.304 pixeli** (4.096 de tokeni vizuali), aceeași în A și B. Micșorează doar q001, q037 și q389.
+- **Rezoluție de cel mult 2.621.440 pixeli** (2.560 de tokeni vizuali), aceeași în A și B. Micșorează doar q001, q037, q389 și u013. Limita inițială, 4.194.304, a depășit memoria pe T4 ×2 la q037 (dev): memoria pentru atenție crește cu pătratul numărului de tokeni. Schimbarea s-a făcut înainte de înghețare și de orice rulare pe test.
 - **A și B alternate**, cu ordinea inversată de la un item la altul și de la o repetare la alta; un apel de încălzire necronometrat.
 - **Acuratețea** vine din prima repetare; **latența** e media repetărilor (preprocesare + generare).
 
