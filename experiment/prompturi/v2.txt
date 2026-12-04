@@ -1,0 +1,14 @@
+You are given a chart image and a question about it.
+<<TABLE
+The data table of the chart is also given, in CSV format:
+
+{table}
+TABLE>>
+Question: {question}
+
+Use only the information given above. If it is not sufficient to answer the question, the final answer must be exactly: Unanswerable
+
+Reply in exactly this format, with these three parts and nothing else:
+Values used: <every value you need, each with its label>
+Calculation: <work out the answer step by step from these values, separating the steps with semicolons; write any arithmetic with numbers, for example (10 + 20) / 2 = 15>
+Answer: <only the final answer, as short as possible: a number, a name or a period>

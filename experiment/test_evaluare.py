@@ -141,6 +141,11 @@ def test_oficial(gold, raspuns, an, scor):
     ("Philippines: 5.09 - 1.88 = 3.21; China: 17.81 - 8.82 = 8.99", "ok"),
     ("15,523 - 9,866 = 5,657", "ok"), ("3:21 - 3:01 = 0:20", "neverificabila"),
     ("__import__('os') = 3", "neverificabila"),
+    ("CSU 2005 = 4652", "neverificabila"), ("2014/15 = 30.7", "neverificabila"),
+    ("2010-2011 = 4419", "neverificabila"),
+    # raspunsuri reale din dev (q218, q005, q004)
+    ("(17.81 - 8.82) / 8.82 = 1.00, (5.09 - 1.88) / 1.88 = 1.69", "gresita"),
+    ("(3159 + 1493) - (3506 + 2280) = 4652 - 5786 = -1134", "ok"), ("38 / (26 - 20) = 6.333...", "ok"),
 ])
 def test_aritmetica(calcul, stare):
     assert ev.verifica_aritmetica(calcul) == stare
@@ -149,6 +154,9 @@ def test_aritmetica(calcul, stare):
 def test_valori_negasite():
     assert ev.valori_negasite("Jamaica = 53.3, World average = 5.8 (2022)", ITEMI["q065"]) == []
     assert ev.valori_negasite("Jamaica = 55.3, World average = 5.8", ITEMI["q065"]) == [55.3]
+    # raspuns real din dev: totalurile calculate nu sunt valori citite gresit
+    assert ev.valori_negasite("CSU '05 total = 1,493 + 3,159 = 4,652; CSU '21 total = 2,280 + 3,506 = 5,786",
+                              ITEMI["q005"]) == []
 
 
 def test_adnotarile_manuale_se_pastreaza(tmp_path):

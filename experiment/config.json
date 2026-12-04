@@ -6,6 +6,6 @@
   "min_pixels": 65536,
   "max_pixels": 2621440,
   "max_new_tokens": 1024,
-  "prompt": "prompturi/v1.txt",
+  "prompt": "prompturi/v2.txt",
   "id_incalzire": "q013"
 }

@@ -3,7 +3,7 @@
 | Fișier | Rol |
 |---|---|
 | `config.json` | modelul (cu revizia fixată), precizia, limitele de rezoluție, `max_new_tokens`, promptul folosit |
-| `prompturi/v1.txt` | șablonul; blocul `<<TABLE … TABLE>>` apare doar în condiția B, restul e identic |
+| `prompturi/` | variantele de șablon (cea folosită e în `config.json`); blocul `<<TABLE … TABLE>>` apare doar în condiția B, restul e identic |
 | `reguli_raspuns.json` | pentru fiecare item cu răspuns: tipul răspunsului și variantele acceptate |
 | `ruleaza_model.py` | rulează A și B, scrie câte o linie JSON pe apel, poate fi reluat |
 | `evalueaza.py` | extrage răspunsul, calculează ambele metrici, propune categoria de eroare |

@@ -186,6 +186,9 @@ def calculeaza(expr):
         return None
 
 
+PERIOADA = re.compile(r"(?:19|20)\d\d\s*[-/]\s*(?:(?:19|20)\d\d|\d\d)")
+
+
 def _segment(text):
     """'Reform: 51% - 34%' -> ('51 - 34', are_procent)"""
     text = re.split(r":(?!\d)", text)[-1]
@@ -195,14 +198,17 @@ def _segment(text):
     return text.strip().rstrip(".;,"), procent
 
 
-def verifica_aritmetica(calcul):
-    """'ok', 'gresita' sau 'neverificabila', refacand fiecare egalitate a = b = c scrisa."""
-    stari = []
+def egalitati(calcul):
+    """(corecta, rezultat) pentru fiecare egalitate a = b = c scrisa, cu un calcul in stanga."""
+    gasite = []
     for bucata in re.split(r"[\n;]|,\s", curata(calcul).replace("≈", "=")):
         segmente = [_segment(s) for s in bucata.split("=")]
         for (st, _), (dr, pr) in zip(segmente, segmente[1:]):
+            # 'CSU 2005 = 4652' si '2014/15 = 30.7' sunt etichete, nu calcule
+            if calculeaza(st) is None or not re.search(r"[\d)]\s*[-+*/]", st) or PERIOADA.fullmatch(st):
+                continue
             a, b = calculeaza(st), calculeaza(dr)
-            if a is None or b is None:
+            if b is None:
                 continue
             m = re.fullmatch(r"[-+]?\d*(?:\.(\d+))?", dr)
             if m:   # rezultat scris ca numar: eroare de cel mult o rotunjire la zecimalele scrise
@@ -212,17 +218,25 @@ def verifica_aritmetica(calcul):
                 tol = 0.005 * abs(a)
             # 5.09 / 1.88 = 270.7% este corect, desi numarul scris e de 100 de ori mai mare
             variante = [(a, tol)] + ([(a * 100, tol)] if pr else [])
-            stari.append(any(abs(v - b) <= t + EPS for v, t in variante))
+            gasite.append((any(abs(v - b) <= t + EPS for v, t in variante), b))
+    return gasite
+
+
+def verifica_aritmetica(calcul):
+    """'ok', 'gresita' sau 'neverificabila'"""
+    stari = [corecta for corecta, _ in egalitati(calcul)]
     if not stari:
         return "neverificabila"
     return "ok" if all(stari) else "gresita"
 
 
 def valori_negasite(valori, item):
-    """Numerele din 'Values used' care nu apar nici in tabel, nici in intrebare."""
+    """Numerele din 'Values used' care nu apar nici in tabel, nici in intrebare si nici nu sunt
+    rezultatul unui calcul scris acolo (modelul trece uneori si totaluri: 1493 + 3159 = 4652)."""
     with open(DATASET / item["table"], encoding="utf-8-sig", newline="") as f:
         celule = " ; ".join(c for rand in csv.reader(f) for c in rand)
-    cunoscute = {abs(x) for x in numere(celule) + numere(item["question"])}
+    cunoscute = {abs(x) for x in numere(celule) + numere(item["question"])
+                  + [rezultat for _, rezultat in egalitati(valori)]}
     return [x for x in numere(valori) if abs(x) not in cunoscute]
 
 
@@ -246,7 +260,7 @@ def evalueaza(rand, item, regula):
     c = extrage_campuri(rand["raspuns_brut"])
     corect = corect_strict(c["answer"], item, regula)
     oficial = scor_oficial(c["answer"], item["answer"], an=(regula or {}).get("tip") == "an")
-    aritmetica = verifica_aritmetica(c["calculation"])
+    aritmetica = verifica_aritmetica(c["values"] + "\n" + c["calculation"])
     negasite = valori_negasite(c["values"], item)
     return {
         "id": item["id"], "categorie": item["category"], "answerable": int(item["answerable"]),

@@ -213,6 +213,20 @@ def main():
     out += ["## Refuzuri\n", "Orientativ: foarte putini itemi fara raspuns.\n", tabel(
         ["Conditie", "Refuzuri corecte (recall)", "Refuzuri gresite", "Precizie"], randuri)]
 
+    randuri = []
+    for c in "AB":
+        s = [x for x in prima if x["conditie"] == c]
+        gresite, negasite = (
+            ", ".join(x["id"] + ("" if x["corect_strict"] == "1" else "*") for x in lista) or "-"
+            for lista in ([x for x in s if x["aritmetica"] == "gresita"],
+                          [x for x in s if x["valori_negasite"]]))
+        randuri.append([c, sum(x["aritmetica"] != "neverificabila" for x in s), gresite, negasite])
+    out += ["## Verificare numerica (toate raspunsurile, si cele corecte)\n",
+            "Un raspuns final corect poate ascunde o valoare citita gresit sau un calcul gresit. "
+            "`*` = si raspunsul final e gresit. Semnalari automate, de verificat pe imagine.\n",
+            tabel(["Conditie", "Raspunsuri cu calcul verificabil", "Calcul gresit",
+                   "Valori care nu sunt in tabel"], randuri)]
+
     out += ["## Erori\n", sectiune_erori(Path(baza + "_erori.csv"), dosar)]
 
     def cost(c, coloane):
