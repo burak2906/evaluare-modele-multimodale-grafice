@@ -1,0 +1,7 @@
+# Rularea modelului (Kaggle, GPU T4 x2; torch si torchvision sunt deja instalate acolo)
+transformers==4.57.6
+accelerate
+pillow
+# Analiza si teste (merg si local, pe CPU; evalueaza.py foloseste doar biblioteca standard)
+matplotlib
+pytest

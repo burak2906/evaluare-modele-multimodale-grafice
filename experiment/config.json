@@ -1,0 +1,11 @@
+{
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "float16",
+  "attn_implementation": "sdpa",
+  "min_pixels": 65536,
+  "max_pixels": 4194304,
+  "max_new_tokens": 1024,
+  "prompt": "prompturi/v1.txt",
+  "id_incalzire": "q013"
+}

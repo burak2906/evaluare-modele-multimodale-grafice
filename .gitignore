@@ -6,3 +6,5 @@ __pycache__/
 *.bak
 *.zip
 *.lnk
+.pytest_cache/
+.venv/

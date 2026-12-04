@@ -1,6 +1,6 @@
 # Chart QA: imagine vs. imagine + tabel
 
-**Întrebarea de cercetare:** cât îmbunătățește accesul la tabelul de date răspunsurile unui model multimodal (Qwen3-VL, rulat local) la întrebări despre grafice?
+**Întrebarea de cercetare:** cât îmbunătățește accesul la tabelul de date răspunsurile unui model multimodal (Qwen3-VL-8B-Instruct, rulat de noi pe Kaggle, nu printr-un API) la întrebări despre grafice?
 
 - **Condiția A:** imaginea graficului + întrebarea
 - **Condiția B:** imaginea + întrebarea + tabelul cu datele graficului
@@ -13,7 +13,7 @@ proiect/
 ├── .gitignore
 ├── dataset_final/   # SETUL ÎNGHEȚAT (45 de itemi): de aici pornește etapa 2
 ├── selectie/        # etapa 1: cum am construit setul (scripturi, candidați, decizii)
-└── experiment/      # etapa 2: rularea modelului și evaluarea (de creat)
+└── experiment/      # etapa 2: rularea modelului și evaluarea (vezi experiment/README.md)
 ```
 
 ---
@@ -72,7 +72,7 @@ Căile din `metadata.json` sunt relative la `dataset_final/`, de exemplu `"image
 - Modelul se folosește **zero-shot**, fără antrenare.
 - Același prompt, aceeași temperatură și aceleași setări în ambele condiții; prompt-ul permite explicit răspunsul „Unanswerable”.
 - Prompt-ul cere modelului să scrie și valorile folosite (de exemplu `Values used: … / Answer: …`), ca erorile de citire să se poată separa de erorile de calcul.
-- Metrici: acuratețe pe tip (relaxată, toleranță 5% la răspunsurile numerice), erori aritmetice vs. erori de citire, refuzuri corecte (precizie și recall pentru „Unanswerable”, plus refuzurile greșite pe întrebările cu răspuns), timp de răspuns.
+- Metrici: acuratețe pe tip, cu două metrici raportate împreună (strictă binară, principală, și cea oficială ChartQAPro; definițiile sunt în `experiment/README.md`), erori aritmetice vs. erori de citire, refuzuri corecte (precizie și recall pentru „Unanswerable”, plus refuzurile greșite pe întrebările cu răspuns), timp de răspuns.
 
 ### Itemi de urmărit la analiză
 
@@ -173,11 +173,15 @@ O primă clasificare automată, pe bază de cuvinte cheie, a încadrat greșit a
 - tipurile întrebărilor au fost pre-atribuite cu ajutorul unui LLM și verificate manual;
 - 4 întrebări rescrise (q104, q151, q714, q743);
 - întrebările fără răspuns sunt native din ChartQAPro, verificate față de imagine și tabel;
+- metrica principală din etapa 2 e cea strictă, binară; raportul etapei 1 prevedea doar metrica ChartQAPro, care dă punctaj parțial unor răspunsuri greșite; se raportează ambele;
 - setul e înclinat spre grafice cu valori scrise (limitare: tocmai pe graficele fără etichete tabelul ar ajuta cel mai mult).
 
 ## Ce mai rămâne de făcut
 
 - [ ] verificarea de către al doilea coleg a celor 45 de tabele față de imagini (`selectie/imagini_selectate/` are imaginea lângă tabel)
-- [ ] `experiment/`: scriptul de rulare a modelului în condițiile A și B, pe baza `dataset_final/metadata.json`
-- [ ] scriptul de evaluare (acuratețe pe tip, erori aritmetice, refuzuri corecte, latență)
+- [x] scriptul de rulare a modelului în condițiile A și B
+- [x] scriptul de evaluare (acuratețe pe tip, erori aritmetice, refuzuri corecte, latență)
+- [ ] rularea pe dev, alegerea promptului și înghețarea protocolului
+- [ ] rularea pe test (după verificarea tabelelor) și adnotarea manuală a erorilor
+- [ ] raportul etapei 2
 - [ ] raportul și posterul pentru etapa finală
