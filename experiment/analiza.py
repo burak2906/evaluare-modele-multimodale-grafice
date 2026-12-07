@@ -25,6 +25,8 @@ from evalueaza import CATEGORII_EROARE
 N_BOOTSTRAP, SEED = 10_000, 42
 NUME = {"comparatie": "Comparison", "tendinta": "Trend", "calcul": "Calculation", "total": "All"}
 METRICI = {"corect_strict": "Strict (binary)", "scor_oficial": "ChartQAPro (official)"}
+TIPURI_RASPUNS = ("numar", "text", "interval", "an")
+PRAG_ROTUNJIRE = 0.01
 
 
 def citeste_csv(cale):
@@ -62,12 +64,14 @@ def tabel(antet, randuri):
                      + ["| " + " | ".join(str(x) for x in r) + " |" for r in randuri]) + "\n"
 
 
-def acuratete(cu_raspuns, metrica):
-    cat = {s["id"]: s["categorie"] for s in cu_raspuns}
+def acuratete(cu_raspuns, metrica, coloana="categorie", grupuri=CATEGORII):
+    cat = {s["id"]: s[coloana] for s in cu_raspuns}
     per = perechi_pe_item(cu_raspuns, metrica)
     rez = {}
-    for c in (*CATEGORII, "total"):
+    for c in (*grupuri, "total"):
         p = [(v["A"], v["B"]) for i, v in per.items() if c in (cat[i], "total")]
+        if not p:
+            continue
         fA, fB, fd = (lambda x: mean(a for a, _ in x), lambda x: mean(b for _, b in x),
                       lambda x: mean(b - a for a, b in x))
         rez[c] = {"n": len(p), "A": fA(p), "B": fB(p), "dif": fd(p),
@@ -178,13 +182,38 @@ def main():
            f"{len({s['id'] for s in cu})} itemi cu raspuns, {len({s['id'] for s in fara})} fara raspuns. "
            f"Intervale: bootstrap 95% pe itemi ({N_BOOTSTRAP} reesantionari, seed {SEED}).\n"]
 
+    def tabel_acuratete(r_pe_grup, prima_coloana):
+        return tabel(
+            [prima_coloana, "n", "A", "B", "B - A", "IC 95% al diferentei"],
+            [[c, r["n"], f"{r['A']:.1%}", f"{r['B']:.1%}", f"{100 * r['dif']:+.1f} pp",
+              f"[{100 * r['ic_dif'][0]:+.1f}, {100 * r['ic_dif'][1]:+.1f}]"] for c, r in r_pe_grup.items()])
+
     rez = {m: acuratete(cu, m) for m in METRICI}
     for m, titlu in METRICI.items():
-        out += [f"## Acuratete pe itemii cu raspuns: {titlu}\n", tabel(
-            ["Tip", "n", "A", "B", "B - A", "IC 95% al diferentei"],
-            [[c, r["n"], f"{r['A']:.1%}", f"{r['B']:.1%}", f"{100 * r['dif']:+.1f} pp",
-              f"[{100 * r['ic_dif'][0]:+.1f}, {100 * r['ic_dif'][1]:+.1f}]"] for c, r in rez[m].items()])]
+        out += [f"## Acuratete pe itemii cu raspuns: {titlu}\n", tabel_acuratete(rez[m], "Tip intrebare")]
     figura_acuratete(rez, dosar / "acuratete")
+
+    # tipul intrebarii e amestecat cu formatul raspunsului (tendinta: aproape numai text)
+    out.append("## Acuratete pe tipul raspunsului\n\nAceleasi raspunsuri, grupate dupa formatul "
+               "raspunsului corect, nu dupa tipul intrebarii.\n")
+    for m, titlu in METRICI.items():
+        out += [f"### {titlu}\n", tabel_acuratete(
+            acuratete(cu, m, "tip_raspuns", TIPURI_RASPUNS), "Tip raspuns")]
+    out += ["### Tip intrebare x tip raspuns (numar de itemi)\n", tabel(
+        ["Tip intrebare", *TIPURI_RASPUNS],
+        [[c, *(len({s["id"] for s in cu if s["categorie"] == c and s["tip_raspuns"] == t})
+               for t in TIPURI_RASPUNS)] for c in CATEGORII])]
+
+    admise = sorted((s for s in cu if s["corect_strict"] == "1" and s["abatere_relativa"]
+                     and float(s["abatere_relativa"]) > PRAG_ROTUNJIRE),
+                    key=lambda s: -float(s["abatere_relativa"]))
+    out += ["## Raspunsuri admise de toleranta de 5%\n",
+            f"Raspunsuri numerice corecte la metrica stricta, dar cu o abatere de peste "
+            f"{PRAG_ROTUNJIRE:.0%} fata de gold (sub acest prag sunt de regula rotunjiri). "
+            "Fiecare se verifica: a fost folosita metoda ceruta?\n",
+            tabel(["Item", "Conditie", "Gold", "Raspuns", "Abatere"],
+                  [[s["id"], s["conditie"], s["gold"], s["raspuns"].replace("|", "/"),
+                    f"{float(s['abatere_relativa']):.2%}"] for s in admise]) if admise else "Niciunul.\n"]
 
     per = perechi_pe_item(cu, "corect_strict")
     reparati = sorted(i for i, v in per.items() if v["B"] > v["A"])

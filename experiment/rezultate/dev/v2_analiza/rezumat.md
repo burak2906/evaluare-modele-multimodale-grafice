@@ -4,7 +4,7 @@
 
 ## Acuratete pe itemii cu raspuns: Strict (binary)
 
-| Tip | n | A | B | B - A | IC 95% al diferentei |
+| Tip intrebare | n | A | B | B - A | IC 95% al diferentei |
 |---|---|---|---|---|---|
 | comparatie | 2 | 50.0% | 100.0% | +50.0 pp | [+0.0, +100.0] |
 | tendinta | 2 | 50.0% | 50.0% | +0.0 pp | [+0.0, +0.0] |
@@ -13,12 +13,48 @@
 
 ## Acuratete pe itemii cu raspuns: ChartQAPro (official)
 
-| Tip | n | A | B | B - A | IC 95% al diferentei |
+| Tip intrebare | n | A | B | B - A | IC 95% al diferentei |
 |---|---|---|---|---|---|
 | comparatie | 2 | 50.0% | 100.0% | +50.0 pp | [+0.0, +100.0] |
 | tendinta | 2 | 50.0% | 50.0% | +0.0 pp | [+0.0, +0.0] |
 | calcul | 2 | 100.0% | 100.0% | +0.0 pp | [+0.0, +0.0] |
 | total | 6 | 66.7% | 83.3% | +16.7 pp | [+0.0, +50.0] |
+
+## Acuratete pe tipul raspunsului
+
+Aceleasi raspunsuri, grupate dupa formatul raspunsului corect, nu dupa tipul intrebarii.
+
+### Strict (binary)
+
+| Tip raspuns | n | A | B | B - A | IC 95% al diferentei |
+|---|---|---|---|---|---|
+| numar | 4 | 75.0% | 100.0% | +25.0 pp | [+0.0, +75.0] |
+| text | 1 | 100.0% | 100.0% | +0.0 pp | [+0.0, +0.0] |
+| an | 1 | 0.0% | 0.0% | +0.0 pp | [+0.0, +0.0] |
+| total | 6 | 66.7% | 83.3% | +16.7 pp | [+0.0, +50.0] |
+
+### ChartQAPro (official)
+
+| Tip raspuns | n | A | B | B - A | IC 95% al diferentei |
+|---|---|---|---|---|---|
+| numar | 4 | 75.0% | 100.0% | +25.0 pp | [+0.0, +75.0] |
+| text | 1 | 100.0% | 100.0% | +0.0 pp | [+0.0, +0.0] |
+| an | 1 | 0.0% | 0.0% | +0.0 pp | [+0.0, +0.0] |
+| total | 6 | 66.7% | 83.3% | +16.7 pp | [+0.0, +50.0] |
+
+### Tip intrebare x tip raspuns (numar de itemi)
+
+| Tip intrebare | numar | text | interval | an |
+|---|---|---|---|---|
+| comparatie | 2 | 0 | 0 | 0 |
+| tendinta | 0 | 1 | 0 | 1 |
+| calcul | 2 | 0 | 0 | 0 |
+
+## Raspunsuri admise de toleranta de 5%
+
+Raspunsuri numerice corecte la metrica stricta, dar cu o abatere de peste 1% fata de gold (sub acest prag sunt de regula rotunjiri). Fiecare se verifica: a fost folosita metoda ceruta?
+
+Niciunul.
 
 ## Perechi A-B (metrica stricta)
 

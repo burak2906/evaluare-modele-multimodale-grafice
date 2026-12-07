@@ -54,7 +54,9 @@ De ce nu ajunge metrica oficială pe acest set:
 | `20 minutes` | `20` (corect) | 0 | 1 |
 | `12 to 17` | `12-17` (corect) | 0 | 1 |
 
-`analiza.py` listează toate răspunsurile la care cele două metrici diferă.
+`analiza.py` listează toate răspunsurile la care cele două metrici diferă. Mai raportează:
+- **acuratețea pe tipul răspunsului** (număr, text, interval, an), pe lângă tipul întrebării, pentru că cele două sunt legate: la calcul toate răspunsurile sunt numere, la tendință aproape toate sunt text;
+- **răspunsurile admise de toleranța de 5%**, adică răspunsurile numerice corecte cu o abatere de peste 1% față de gold, ca să se verifice dacă metoda e cea cerută (de ex. q050 rotunjit la 21.2%). Abaterea fiecărui răspuns numeric e în coloana `abatere_relativa` din `<nume>_scoruri.csv`.
 
 Tipul `an` vine din `year_flag` (ChartQAPro), care nu e în `dataset_final/metadata.json`: q226 și q270. Fără el, la q270 și 2015 ar fi corect în loc de 2014.
 
@@ -81,4 +83,13 @@ La adnotare, `refuz_gresit` și `raspuns_inventat` au prioritate față de celel
 - **A și B alternate**, cu ordinea inversată de la un item la altul și de la o repetare la alta; un apel de încălzire necronometrat.
 - **Acuratețea** vine din prima repetare; **latența** e media repetărilor (preprocesare + generare).
 
-De menționat în raport: la q050 (gold 20.2%), creșterea compusă (21.2%) intră și ea în toleranța de 5%.
+De menționat în raport: la q050 (gold 20.2%), creșterea compusă e 21.21% (abatere 5.02%) și nu intră în toleranță, dar scrisă rotunjit, 21.2% (4.95%), intră. La q009 (gold 23), 24 trece și el (4.3%).
+
+## Verificări suplimentare
+
+Nu intră în amprentele protocolului; se pot rula oricând.
+
+| Script | Ce verifică | Cere |
+|---|---|---|
+| `verifica_set.py` | cei 45 de itemi corespund deciziilor de validare și înregistrărilor ChartQAPro din etapa 1 (la cele 4 întrebări rescrise, prin `question_original`) | nimic; `--din-hub` compară direct cu ChartQAPro (`datasets`, internet) |
+| `verifica_metrica_oficiala.py` | `scor_oficial` dă același scor ca `evaluate_predictions.py` al autorilor pe 1.258 de perechi gold–răspuns (17 × 37 × 2 valori ale flag-ului Year) | o clonă a `vis-nlp/ChartQAPro` și pachetul `anls` (vezi antetul scriptului) |

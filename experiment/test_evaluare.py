@@ -151,6 +151,19 @@ def test_aritmetica(calcul, stare):
     assert ev.verifica_aritmetica(calcul) == stare
 
 
+@pytest.mark.parametrize("id_,raspuns,abatere", [
+    ("q050", "21.2%", 1 / 20.2), ("q050", "21.21%", 1.01 / 20.2), ("q050", "20.2%", 0),
+    ("q009", "24", 1 / 23), ("q005", "-1134", 0), ("q134", "0:20", 0), ("q033", "116:63", 116 / 63 / 1.84 - 1),
+    ("q069", "0", 0), ("q069", "28", float("inf")), ("q118", "Unanswerable", None), ("q118", "17 or 18", None),
+    ("q071", "Other Polynesian", None), ("u053", "243", None),
+])
+def test_abatere_numerica(id_, raspuns, abatere):
+    calculat = ev.abatere_numerica(raspuns, ITEMI[id_], REGULI.get(id_))
+    assert calculat == (abatere if abatere is None else pytest.approx(abatere))
+    if abatere is not None and ITEMI[id_]["answerable"]:
+        assert strict(id_, raspuns) == (abatere <= ev.TOLERANTA + ev.EPS)
+
+
 def test_valori_negasite():
     assert ev.valori_negasite("Jamaica = 53.3, World average = 5.8 (2022)", ITEMI["q065"]) == []
     assert ev.valori_negasite("Jamaica = 55.3, World average = 5.8", ITEMI["q065"]) == [55.3]

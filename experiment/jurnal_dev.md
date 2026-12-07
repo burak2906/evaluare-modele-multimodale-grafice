@@ -35,24 +35,3 @@ V2 **nu a crescut acuratețea**. Sunt greșiți aceiași itemi ca la v1 (q013 A,
 - **Cost:** latența medie crește de la aproximativ 8 s la 15 s, iar răspunsurile se dublează ca lungime (de la 75 la 155 de tokeni).
 
 Nu mai încercăm alte variante: pe 9 itemi, diferențele de un item nu spun nimic, iar ajustarea promptului pe q226 ar însemna supraajustare pe dev.
-
-
-Ce urmează
-1. Verificările voastre, înainte de înghețare:
-
-Ștefan compară cele 45 de tabele cu imaginile.
-Amândoi citiți reguli_raspuns.json.
-Dacă găsiți ceva, spuneți-mi înainte să înghețați și corectăm. După test, orice corectură trebuie declarată în raport.
-
-2. Înghețarea, după ce ați terminat:
-
-
-cd experiment
-py -3.12 ingheata_protocol.py --motiv "prompt v2 ales pe dev, tabele si reguli verificate"
-cd ..
-git add experiment
-git commit -m "Rezultate dev v2, protocol inghetat"
-git push
-3. Testul pe Kaggle: în prima celulă pui RULEAZA_TEST = True, apoi Run All. Sunt 216 apeluri, adică aproximativ o oră la viteza de acum. Ține sesiunea deschisă până la final, apoi descarcă rezultate.zip, dezarhivează-l în experiment/rezultate/ și scrie-mi.
-
-Dacă vrei, îți fac o pagină locală cu fiecare imagine lângă tabelul ei și o bifă, ca verificarea celor 45 să meargă mai repede.

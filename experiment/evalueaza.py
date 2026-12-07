@@ -83,7 +83,9 @@ def numere(text):
 
 # ---------------------------------------------------------------- metrica stricta
 
-def corect_numar(raspuns, gold, regula):
+def abatere_numar(raspuns, gold, regula):
+    """Abaterea relativa |v - g| / |g| a singurului numar din raspuns; None daca nu exista
+    exact un numar (gold 0: 0 sau infinit)."""
     t = raspuns
     if re.search(r"[=≈]", t):
         t = re.split(r"[=≈]", t)[-1]
@@ -93,11 +95,33 @@ def corect_numar(raspuns, gold, regula):
             t = repr(float(m.group(1)) / float(m.group(2)))
     gasite = numere(t)
     if len(gasite) != 1:
-        return False
+        return None
     v, g = gasite[0], numere(gold)[0]
     if regula.get("semn_indiferent"):
         v, g = abs(v), abs(g)
-    return abs(v - g) <= (TOLERANTA * abs(g) + EPS)
+    if g == 0:
+        return 0.0 if abs(v) <= EPS else float("inf")
+    return abs(v - g) / abs(g)
+
+
+def corect_numar(raspuns, gold, regula):
+    abatere = abatere_numar(raspuns, gold, regula)
+    return abatere is not None and abatere <= TOLERANTA + EPS
+
+
+def fara_paranteze(raspuns):
+    return re.sub(r"\([^)]*\)", " ", curata(raspuns)).strip() or curata(raspuns)
+
+
+def abatere_numerica(raspuns, item, regula):
+    """Pentru itemii de tip numar: abaterea relativa fata de gold (0 la o varianta acceptata),
+    None la refuz sau daca raspunsul nu contine exact un numar."""
+    if not regula or regula["tip"] != "numar" or e_refuz(raspuns):
+        return None
+    t = fara_paranteze(raspuns)
+    if normalizeaza(t) in {normalizeaza(x) for x in regula.get("acceptate", [])}:
+        return 0.0
+    return abatere_numar(t, item["answer"], regula)
 
 
 def corect_strict(raspuns, item, regula):
@@ -105,7 +129,7 @@ def corect_strict(raspuns, item, regula):
         return e_refuz(raspuns)
     if e_refuz(raspuns):
         return False
-    t = re.sub(r"\([^)]*\)", " ", curata(raspuns)).strip() or curata(raspuns)
+    t = fara_paranteze(raspuns)
     acceptate = {normalizeaza(x) for x in [item["answer"], *regula.get("acceptate", [])]}
     if normalizeaza(t) in acceptate and regula["tip"] != "numar":
         return True
@@ -262,11 +286,14 @@ def evalueaza(rand, item, regula):
     oficial = scor_oficial(c["answer"], item["answer"], an=(regula or {}).get("tip") == "an")
     aritmetica = verifica_aritmetica(c["values"] + "\n" + c["calculation"])
     negasite = valori_negasite(c["values"], item)
+    abatere = abatere_numerica(c["answer"], item, regula)
     return {
         "id": item["id"], "categorie": item["category"], "answerable": int(item["answerable"]),
+        "tip_raspuns": regula["tip"] if regula else "fara_raspuns",
         "conditie": rand["conditie"], "repetare": rand["repetare"],
         "gold": item["answer"], "raspuns": c["answer"],
         "corect_strict": int(corect), "scor_oficial": round(oficial, 4),
+        "abatere_relativa": "" if abatere is None else f"{abatere:.6g}",
         "refuz": int(e_refuz(c["answer"])), "format_ok": int(c["format_ok"]),
         "aritmetica": aritmetica,
         "valori_negasite": " ".join(f"{x:g}" for x in negasite),
